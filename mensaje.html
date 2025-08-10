@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Para Ti 💌</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mensaje">
+
+    <audio autoplay loop>
+        <source src="assets/musica.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="contenedor-mensaje">
+
+        <!-- Botón de retroceso -->
+        <button onclick="volverInicio()" class="boton-retroceso">← Volver</button>
+
+        <div class="carrusel">
+            <img src="assets/foto1.jpg" alt="Foto 1" class="foto activo" />
+            <img src="assets/foto2.jpg" alt="Foto 2" class="foto" />
+            <img src="assets/foto3.jpg" alt="Foto 3" class="foto" />
+            <img src="assets/foto4.jpg" alt="Foto 4" class="foto" />
+            <img src="assets/foto5.jpg" alt="Foto 5" class="foto" />
+            <img src="assets/foto6.jpg" alt="Foto 6" class="foto" />
+            <img src="assets/foto7.jpg" alt="Foto 7" class="foto" />
+            <img src="assets/foto9.jpg" alt="Foto 9" class="foto" />
+            <img src="assets/foto10.jpg" alt="Foto 10" class="foto" />
+            <!-- Agrega más imágenes aquí si quieres -->
+        </div>
+
+        <h2>Eres una persona muy especial para mí ❤️</h2>
+
+        <!-- Frase inicial -->
+        <p id="frase-inicial" style="color: rgb(255, 255, 255); font-size: 1.3rem; margin-top: 15px; text-shadow: 2px 2px 3px black;">
+            Haz click en cualquier parte de la pantalla para descubrir un mensaje secreto
+        </p>
+
+        <!-- Mensaje sorpresa oculto inicialmente -->
+        <p class="sorpresa" id="sorpresa" style="display:none;">💖 Me encantas, espero que este pequeño detalle te llene de gran felicidad...💖</p>
+    </div>
+
+    <script>
+        // Función para volver a index.html
+        function volverInicio() {
+            window.location.href = "index.html";
+        }
+
+        // Mostrar mensaje sorpresa y ocultar la frase inicial al hacer clic
+        document.body.addEventListener("click", () => {
+            const sorpresa = document.getElementById("sorpresa");
+            const frase = document.getElementById("frase-inicial");
+            if (sorpresa.style.display === "none") {
+                sorpresa.style.display = "block";
+                frase.style.display = "none";
+            }
+        });
+
+        // Carrusel automático de imágenes
+        const fotos = document.querySelectorAll('.carrusel .foto');
+        let indiceActual = 0;
+        const intervalo = 3000; // 3 segundos
+
+        function mostrarSiguienteFoto() {
+            fotos[indiceActual].classList.remove('activo');
+            indiceActual = (indiceActual + 1) % fotos.length;
+            fotos[indiceActual].classList.add('activo');
+        }
+
+        setInterval(mostrarSiguienteFoto, intervalo);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.inicio {
+    background: url('assets/fondo1.jpg') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contenedor {
+    z-index: 2;
+    position: relative;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: white;
+    text-shadow: 2px 2px 5px black;
+}
+
+button {
+    background-color: pink;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.2em;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px black;
+}
+
+button:hover {
+    background-color: hotpink;
+    color: white;
+}
+
+#corazones {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.mensaje {
+    background: url('assets/fondo2.jpg') no-repeat center center/cover;
+    height: 100vh;
+    color: rgb(46, 14, 38);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+}
+
+.foto {
+    width: 200px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 0 15px black;
+}
+
+.sorpresa {
+    display: none;
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-top: 20px;
+    color: rgb(0, 140, 255);
+}
+
+.carrusel {
+    position: relative;
+    width: 200px;      /* mismo ancho que tu foto original */
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 0 15px black;
+    overflow: hidden;
+    margin: 0 auto 20px auto; /* centrar y separar abajo */
+}
+
+.carrusel .foto {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    border-radius: 20px;
+}
+
+.carrusel .foto.activo {
+    opacity: 1;
+    position: relative;
+}
+
+.boton-retroceso {
+    background-color: pink;
+    color: white;
+    padding: -20px 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 2px 2px 5px black;
+    display: inline-block;
+    cursor: pointer;
+    margin-bottom: 20px;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.boton-retroceso:hover {
+    background-color: hotpink;
+}
